@@ -33,8 +33,31 @@
   .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
   .menu-toggle span{width:26px; height:2px; background:var(--walnut-deep); display:block;}
 
-  .hero{padding:70px 0 0;}
-  .hero-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; padding-bottom:60px;}
+  .hero{padding:70px 0 0; position:relative; overflow:hidden;}
+  .hero-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; padding-bottom:60px; position:relative; z-index:1;}
+
+  /* Anel de tronco girando conforme a rolagem */
+  .tree-rings{
+    position:absolute; top:20px; right:5%; width:110px; height:110px; opacity:0.85; z-index:0;
+    will-change:transform;
+  }
+  .tree-rings svg{width:100%; height:100%;}
+
+  /* Reveal suave ao rolar (sem blur) */
+  .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .tree-rings{ transform:none !important; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
+
+  @media(max-width:900px){
+    .tree-rings{ width:72px; height:72px; top:12px; right:4%; }
+  }
   .eyebrow{font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--moss); margin-bottom:22px;}
   h1{font-family:Georgia,serif; font-weight:400; font-size:48px; line-height:1.15; margin-bottom:26px;}
   h1 em{font-style:italic; color:var(--walnut);}
@@ -142,6 +165,16 @@
 </nav>
 
 <header class="hero wrap">
+  <div class="tree-rings" id="treeRings">
+    <svg viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="var(--walnut)" stroke-width="2"/>
+      <circle cx="60" cy="60" r="42" fill="none" stroke="var(--oak-2)" stroke-width="2"/>
+      <circle cx="60" cy="60" r="30" fill="none" stroke="var(--walnut)" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="18" fill="none" stroke="var(--oak-2)" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="7" fill="var(--walnut)"/>
+      <path d="M60,6 L60,114" stroke="var(--moss)" stroke-width="1" opacity="0.4"/>
+    </svg>
+  </div>
   <div class="hero-inner">
     <div>
       <div class="eyebrow">Marcenaria de madeira maciça</div>
@@ -157,13 +190,13 @@
 </header>
 
 <section id="pecas" class="wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">Da oficina para sua casa</div>
     <h2>Peças <em>numeradas</em>, uma a uma</h2>
     <p>Cada móvel recebe um número de série gravado, referente ao lote de madeira de origem.</p>
   </div>
 
-  <div class="piece-row">
+  <div class="piece-row reveal">
     <div class="piece-photo">
       <div class="piece-ring">01</div>
       <img src="https://images.pexels.com/photos/6394655/pexels-photo-6394655.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mesa de madeira maciça artesanal">
@@ -176,7 +209,7 @@
     </div>
   </div>
 
-  <div class="piece-row reverse">
+  <div class="piece-row reverse reveal">
     <div class="piece-photo">
       <div class="piece-ring">02</div>
       <img src="https://images.pexels.com/photos/7997663/pexels-photo-7997663.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Cadeira de madeira artesanal">
@@ -189,7 +222,7 @@
     </div>
   </div>
 
-  <div class="piece-row">
+  <div class="piece-row reveal">
     <div class="piece-photo">
       <div class="piece-ring">03</div>
       <img src="https://images.pexels.com/photos/37134528/pexels-photo-37134528.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Móvel de madeira artesanal com detalhes">
@@ -202,7 +235,7 @@
     </div>
   </div>
 
-  <div class="piece-row reverse">
+  <div class="piece-row reverse reveal">
     <div class="piece-photo">
       <div class="piece-ring">04</div>
       <img src="https://images.pexels.com/photos/374049/pexels-photo-374049.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Marceneiro moldando madeira na bancada">
@@ -223,23 +256,23 @@
       <h2>Quatro etapas, <em style="color:var(--oak);">nenhum atalho</em></h2>
     </div>
     <div class="rings-line">
-      <div class="ring-step"><div class="ring-mark">01</div><h3>Seleção</h3><p>Escolha da prancha pelo veio, sem nós que comprometam a peça.</p></div>
-      <div class="ring-step"><div class="ring-mark">02</div><h3>Secagem</h3><p>Estufa controlada até atingir a umidade ideal para trabalho.</p></div>
-      <div class="ring-step"><div class="ring-mark">03</div><h3>Corte & Encaixe</h3><p>Corte sob medida e encaixes de marcenaria tradicional.</p></div>
-      <div class="ring-step"><div class="ring-mark">04</div><h3>Acabamento</h3><p>Óleo natural aplicado em camadas, sem verniz sintético.</p></div>
+      <div class="ring-step reveal"><div class="ring-mark">01</div><h3>Seleção</h3><p>Escolha da prancha pelo veio, sem nós que comprometam a peça.</p></div>
+      <div class="ring-step reveal" style="transition-delay:.06s"><div class="ring-mark">02</div><h3>Secagem</h3><p>Estufa controlada até atingir a umidade ideal para trabalho.</p></div>
+      <div class="ring-step reveal" style="transition-delay:.12s"><div class="ring-mark">03</div><h3>Corte & Encaixe</h3><p>Corte sob medida e encaixes de marcenaria tradicional.</p></div>
+      <div class="ring-step reveal" style="transition-delay:.18s"><div class="ring-mark">04</div><h3>Acabamento</h3><p>Óleo natural aplicado em camadas, sem verniz sintético.</p></div>
     </div>
   </div>
 </div>
 
 <section id="sobre" class="wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">Nossa história</div>
     <h2>Uma oficina, <em>três marceneiros</em></h2>
   </div>
   <div class="strip">
-    <div><img src="https://images.pexels.com/photos/6790098/pexels-photo-6790098.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneira lixando madeira"></div>
-    <div><img src="https://images.pexels.com/photos/5711877/pexels-photo-5711877.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Artesão esculpindo madeira com formão"></div>
-    <div><img src="https://images.pexels.com/photos/5973917/pexels-photo-5973917.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneiro carregando prancha de madeira"></div>
+    <div class="reveal"><img src="https://images.pexels.com/photos/6790098/pexels-photo-6790098.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneira lixando madeira"></div>
+    <div class="reveal" style="transition-delay:.08s"><img src="https://images.pexels.com/photos/5711877/pexels-photo-5711877.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Artesão esculpindo madeira com formão"></div>
+    <div class="reveal" style="transition-delay:.16s"><img src="https://images.pexels.com/photos/5973917/pexels-photo-5973917.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneiro carregando prancha de madeira"></div>
   </div>
   <div class="about-text">
     <p>A Nó & Veio nasceu numa garagem, com uma serra de bancada e a vontade de fazer móveis que durassem gerações. Hoje somos três marceneiros, mas cada peça ainda passa pelas mãos de quem assina o projeto.</p>
@@ -283,6 +316,36 @@
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => navLinks.classList.remove('open'));
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    // Anéis de tronco giram conforme a rolagem
+    const treeRings = document.getElementById('treeRings');
+    function onScroll() {
+      if (treeRings) {
+        treeRings.style.transform = `rotate(${window.scrollY * 0.25}deg)`;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Elementos aparecem suavemente ao entrar na tela
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
 </script>
 
 </body>
