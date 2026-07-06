@@ -5,6 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nó & Veio — Marcenaria Artesanal</title>
 <meta name="description" content="Nó & Veio — móveis de madeira maciça, projetados e construídos à mão, peça por peça.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233A2716'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23D9C3A0' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23D9C3A0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://tdzin-altf4.github.io/no-e-veio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nó & Veio — Marcenaria Artesanal">
+<meta property="og:description" content="Nó & Veio — móveis de madeira maciça, projetados e construídos à mão, peça por peça.">
+<meta property="og:url" content="https://tdzin-altf4.github.io/no-e-veio/">
+<meta property="og:image" content="https://images.pexels.com/photos/6790066/pexels-photo-6790066.jpeg?auto=compress&cs=tinysrgb&w=900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nó & Veio — Marcenaria Artesanal">
+<meta name="twitter:description" content="Nó & Veio — móveis de madeira maciça, projetados e construídos à mão, peça por peça.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/6790066/pexels-photo-6790066.jpeg?auto=compress&cs=tinysrgb&w=900">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Nó & Veio",
+  "image": "https://images.pexels.com/photos/6790066/pexels-photo-6790066.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua das Serrarias, 210 — Distrito Industrial"
+  },
+  "telephone": "+55 47 99555-2211",
+  "email": "projetos@noeveio.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  }
+}
+</script>
 <style>
   :root{
     --oak:#D9C3A0;
@@ -51,8 +82,23 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .tree-rings{ transform:none !important; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .piece-photo img{ transition:none; }
+    .piece-photo:hover img{ transform:none; }
+  }
+
+  .skip-link{
+    position:absolute; left:12px; top:-60px; z-index:100;
+    background:var(--walnut-deep); color:var(--sawdust); padding:12px 18px;
+    border-radius:2px; font-size:13px; letter-spacing:0.5px; transition:top .2s ease;
+  }
+  .skip-link:focus{ top:12px; }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--moss);
+    outline-offset:3px;
   }
 
   @media(max-width:900px){
@@ -84,7 +130,8 @@
   .piece-row.reverse .piece-photo{order:2;}
   .piece-row.reverse .piece-text{order:1;}
   .piece-photo{aspect-ratio:5/4; overflow:hidden; position:relative;}
-  .piece-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .piece-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .piece-photo:hover img{transform:scale(1.03);}
   .piece-ring{
     position:absolute; top:-24px; left:-24px; width:64px; height:64px; border-radius:50%;
     background:var(--sawdust); border:2px solid var(--moss); display:flex; align-items:center; justify-content:center;
@@ -145,9 +192,17 @@
     .strip{grid-template-columns:1fr;}
     .contact-inner{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:28px;}
+    h2{font-size:29px;}
+    .rings-line{grid-template-columns:1fr; row-gap:28px;}
+  }
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -158,13 +213,13 @@
       <a href="#sobre">Sobre</a>
       <a href="#contato">Encomendar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="main-content">
   <div class="tree-rings" id="treeRings">
     <svg viewBox="0 0 120 120">
       <circle cx="60" cy="60" r="54" fill="none" stroke="var(--walnut)" stroke-width="2"/>
@@ -184,7 +239,7 @@
       <a href="#contato" class="btn btn-line">Encomendar projeto</a>
     </div>
     <div class="hero-photo">
-      <img src="https://images.pexels.com/photos/6790066/pexels-photo-6790066.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Marceneiro trabalhando madeira em oficina">
+      <img src="https://images.pexels.com/photos/6790066/pexels-photo-6790066.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Marceneiro trabalhando madeira em oficina" width="900" height="675" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -199,7 +254,7 @@
   <div class="piece-row reveal">
     <div class="piece-photo">
       <div class="piece-ring">01</div>
-      <img src="https://images.pexels.com/photos/6394655/pexels-photo-6394655.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mesa de madeira maciça artesanal">
+      <img src="https://images.pexels.com/photos/6394655/pexels-photo-6394655.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mesa de madeira maciça artesanal" width="700" height="560" loading="lazy">
     </div>
     <div class="piece-text">
       <div class="wood-tag">Freijó maciço</div>
@@ -212,7 +267,7 @@
   <div class="piece-row reverse reveal">
     <div class="piece-photo">
       <div class="piece-ring">02</div>
-      <img src="https://images.pexels.com/photos/7997663/pexels-photo-7997663.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Cadeira de madeira artesanal">
+      <img src="https://images.pexels.com/photos/7997663/pexels-photo-7997663.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Cadeira de madeira artesanal" width="700" height="560" loading="lazy">
     </div>
     <div class="piece-text">
       <div class="wood-tag">Ipê</div>
@@ -225,7 +280,7 @@
   <div class="piece-row reveal">
     <div class="piece-photo">
       <div class="piece-ring">03</div>
-      <img src="https://images.pexels.com/photos/37134528/pexels-photo-37134528.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Móvel de madeira artesanal com detalhes">
+      <img src="https://images.pexels.com/photos/37134528/pexels-photo-37134528.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Móvel de madeira artesanal com detalhes" width="700" height="560" loading="lazy">
     </div>
     <div class="piece-text">
       <div class="wood-tag">Cumaru</div>
@@ -238,7 +293,7 @@
   <div class="piece-row reverse reveal">
     <div class="piece-photo">
       <div class="piece-ring">04</div>
-      <img src="https://images.pexels.com/photos/374049/pexels-photo-374049.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Marceneiro moldando madeira na bancada">
+      <img src="https://images.pexels.com/photos/374049/pexels-photo-374049.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Marceneiro moldando madeira na bancada" width="700" height="560" loading="lazy">
     </div>
     <div class="piece-text">
       <div class="wood-tag">Sob medida</div>
@@ -270,9 +325,9 @@
     <h2>Uma oficina, <em>três marceneiros</em></h2>
   </div>
   <div class="strip">
-    <div class="reveal"><img src="https://images.pexels.com/photos/6790098/pexels-photo-6790098.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneira lixando madeira"></div>
-    <div class="reveal" style="transition-delay:.08s"><img src="https://images.pexels.com/photos/5711877/pexels-photo-5711877.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Artesão esculpindo madeira com formão"></div>
-    <div class="reveal" style="transition-delay:.16s"><img src="https://images.pexels.com/photos/5973917/pexels-photo-5973917.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneiro carregando prancha de madeira"></div>
+    <div class="reveal"><img src="https://images.pexels.com/photos/6790098/pexels-photo-6790098.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneira lixando madeira" width="500" height="375" loading="lazy"></div>
+    <div class="reveal" style="transition-delay:.08s"><img src="https://images.pexels.com/photos/5711877/pexels-photo-5711877.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Artesão esculpindo madeira com formão" width="500" height="375" loading="lazy"></div>
+    <div class="reveal" style="transition-delay:.16s"><img src="https://images.pexels.com/photos/5973917/pexels-photo-5973917.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Marceneiro carregando prancha de madeira" width="500" height="375" loading="lazy"></div>
   </div>
   <div class="about-text">
     <p>A Nó & Veio nasceu numa garagem, com uma serra de bancada e a vontade de fazer móveis que durassem gerações. Hoje somos três marceneiros, mas cada peça ainda passa pelas mãos de quem assina o projeto.</p>
@@ -291,13 +346,13 @@
         <div class="eyebrow">Visite a oficina</div>
         <h2>Projetos sob <em>encomenda</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5547995552211" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Rua das Serrarias, 210 — Distrito Industrial</div>
       <div class="info-row"><span>Horário</span>Segunda a sexta, 8h às 17h</div>
-      <div class="info-row"><span>Telefone</span>(47) 99555-2211</div>
-      <div class="info-row"><span>E-mail</span>projetos@noeveio.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5547995552211">(47) 99555-2211</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:projetos@noeveio.com.br">projetos@noeveio.com.br</a></div>
     </div>
   </div>
 </section>
@@ -312,9 +367,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
